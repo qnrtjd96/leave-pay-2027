@@ -17,11 +17,11 @@
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="2027 연차수당·퇴직금 계산기 OG 이미지 — 퇴직금 1,379만원, 연차수당 57만원" />
+<meta property="og:image:alt" content="2027 연차수당·퇴직금 계산기 OG 이미지 — 퇴직금 1,378만원, 연차수당 57만원" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="2027 연차수당·퇴직금 계산기" />
 <meta name="twitter:image" content="https://qnrtjd96.github.io/leave-pay-2027/og-image.png" />
-<meta name="twitter:image:alt" content="2027 연차수당·퇴직금 계산기 OG 이미지 — 퇴직금 1,379만원, 연차수당 57만원" />
+<meta name="twitter:image:alt" content="2027 연차수당·퇴직금 계산기 OG 이미지 — 퇴직금 1,378만원, 연차수당 57만원" />
 <link rel="canonical" href="https://qnrtjd96.github.io/leave-pay-2027/" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"2027 연차수당·퇴직금 계산기","alternateName":"연차수당·퇴직금 계산기 · 2027 최저임금 반영","url":"https://qnrtjd96.github.io/leave-pay-2027/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"입사일·마지막 근무일·월 통상임금으로 퇴직금(1일 평균임금과 1일 통상임금 중 큰 값)과 미사용 연차수당을 계산합니다. 2027년 최저임금 시급 10,700원 반영.","featureList":"퇴직금 계산, 1일 평균임금, 1일 통상임금, 미사용 연차수당, 연차 발생일수, 2027 최저임금 대비 시급 확인","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"AI 10만원 실험실"}}
@@ -266,7 +266,7 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
 
 <header class="hero">
   <div class="eyebrow">2027 최저임금 10,700원 · AI 10만원 실험실 4호</div>
-  <h1>퇴직금 <em>1,379만 원</em>,<br />연차수당은 <em>57만 원</em></h1>
+  <h1>퇴직금 <em>1,378만 원</em>,<br />연차수당은 <em>57만 원</em></h1>
   <p>평균임금이 통상임금보다 낮으면 <b>통상임금</b>으로 계산합니다. 입사일·월급만 넣으면 3초에.</p>
   <div class="stats">
     <div class="stat teal"><b>10,700원</b> 2027 최저임금</div>
@@ -368,7 +368,7 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
     <div class="res-label">예상 퇴직금 (세전)</div>
     <span class="badge ok" id="eligBadge">1년 이상 · 지급 대상</span>
   </div>
-  <div class="res-big"><span class="v" id="seBig">1,379</span><span class="u" id="seUnit">만원</span></div>
+  <div class="res-big"><span class="v" id="seBig">1,378</span><span class="u" id="seUnit">만 9,343원</span></div>
   <div class="res-sub">재직 <b id="tenureTxt">1,461일</b> · 퇴사일 <b id="retireTxt">2027-01-01</b> (마지막 근무일 다음 날)</div>
 
   <div class="res-grid">
@@ -395,10 +395,10 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
     <div class="res-label">미사용 연차수당 (세전)</div>
     <span class="badge ok" id="lvBadge">미사용 5일</span>
   </div>
-  <div class="res-big"><span class="v" id="lvBig">574,163</span><span class="u" id="lvUnit">원</span></div>
+  <div class="res-big"><span class="v" id="lvBig">57</span><span class="u" id="lvUnit">만 4,163원</span></div>
   <div class="res-sub">1일 통상임금 <b id="lvDaily">114,833원</b> × <b id="lvDays">5일</b></div>
 
-  <div class="res-total"><span>퇴직금 + 연차수당 합계</span><b id="sumTotal">1,436만 3,544원</b></div>
+  <div class="res-total"><span>퇴직금 + 연차수당 합계</span><b id="sumTotal">1,436만 3,505원</b></div>
   <div class="res-note" id="resNote">세전 기준 · 실제 금액은 회사 급여 규정과 정산 시점에 따라 달라질 수 있습니다.</div>
 </section>
 
@@ -779,7 +779,8 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
     } else {
       if (r.applyIsOrd) tips.push({hot:true, html:"1일 평균임금(" + fmtWon(r.avgDaily) + ")이 1일 통상임금(" + fmtWon(r.ordDaily) + ")보다 낮아, <b>통상임금으로 퇴직금을 계산</b>했어요(근로기준법 제2조 제2항)."});
       else tips.push({html:"1일 평균임금(" + fmtWon(r.avgDaily) + ")이 1일 통상임금(" + fmtWon(r.ordDaily) + ")보다 커서 <b>평균임금으로 계산</b>했어요."});
-      tips.push({html:"재직 " + comma(r.tenure) + "일 = " + Math.floor(r.tenure/365) + "년 " + Math.floor((r.tenure%365)/30) + "개월 " + (r.tenure%30) + "일. 1년마다 <b>30일분 평균임금</b>이 쌓입니다."});
+      var yr = Math.floor(r.tenure/365), rem = r.tenure - yr*365, mo = Math.floor(rem/30), dy = rem%30;
+      tips.push({html:"재직 " + comma(r.tenure) + "일 = " + yr + "년 " + mo + "개월 " + dy + "일. 1년마다 <b>30일분 평균임금</b>이 쌓입니다."});
     }
     if (state.bonus > 0 || state.lpay > 0) {
       tips.push({html:"상여금·연차수당은 그 3개월에 받은 금액이 아니라 <b>1년치의 3/12</b>만 3개월 임금에 넣습니다(시행령 제2조)."});
