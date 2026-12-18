@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="google-site-verification" content="bGyAf9EIu7vhY67OZx2JJId9o2OVEJMKZxfJmtTIkNY" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2027 연차수당·퇴직금 계산기 — 내 퇴직금 얼마?</title>
+<meta name="description" content="입사일·마지막 근무일과 월 통상임금만 넣으면 2027년 기준 예상 퇴직금(평균임금·통상임금 비교)과 미사용 연차수당을 바로 계산합니다. 2027 최저임금 시급 10,700원 반영. 설치·로그인 없이 무료." />
+<meta name="theme-color" content="#f3f5fb" />
+<meta property="og:title" content="2027 연차수당·퇴직금 계산기" />
+<meta property="og:description" content="평균임금이 통상임금보다 낮으면 통상임금으로. 내 퇴직금과 미사용 연차수당을 3초에." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://qnrtjd96.github.io/leave-pay-2027/" />
+<meta property="og:site_name" content="2027 연차수당·퇴직금 계산기" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://qnrtjd96.github.io/leave-pay-2027/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="2027 연차수당·퇴직금 계산기 OG 이미지 — 퇴직금 1,379만원, 연차수당 57만원" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="2027 연차수당·퇴직금 계산기" />
+<meta name="twitter:image" content="https://qnrtjd96.github.io/leave-pay-2027/og-image.png" />
+<meta name="twitter:image:alt" content="2027 연차수당·퇴직금 계산기 OG 이미지 — 퇴직금 1,379만원, 연차수당 57만원" />
+<link rel="canonical" href="https://qnrtjd96.github.io/leave-pay-2027/" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"2027 연차수당·퇴직금 계산기","alternateName":"연차수당·퇴직금 계산기 · 2027 최저임금 반영","url":"https://qnrtjd96.github.io/leave-pay-2027/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"입사일·마지막 근무일·월 통상임금으로 퇴직금(1일 평균임금과 1일 통상임금 중 큰 값)과 미사용 연차수당을 계산합니다. 2027년 최저임금 시급 10,700원 반영.","featureList":"퇴직금 계산, 1일 평균임금, 1일 통상임금, 미사용 연차수당, 연차 발생일수, 2027 최저임금 대비 시급 확인","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"AI 10만원 실험실"}}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234338ca'/%3E%3Ctext x='50' y='69' font-size='46' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E2%82%A9%3C/text%3E%3C/svg%3E" />
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --bg:#f3f5fb;
+  --panel:#ffffff;
+  --ink:#0d1526;
+  --ink2:#48566d;
+  --ink3:#8794a8;
+  --line:#e4e9f2;
+  --brand:#4338ca;
+  --brand-deep:#312e81;
+  --brand-soft:#eef2ff;
+  --mint:#7c3aed;
+  --mint-soft:#f5f3ff;
+  --amber:#c2410c;
+  --amber-soft:#fff3e8;
+  --r:20px;
+  --shadow:0 18px 44px -30px rgba(13,21,38,.5);
+  --shadow-s:0 6px 18px -12px rgba(13,21,38,.35);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px;line-height:1.55;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+button{font:inherit;color:inherit}
+a{color:var(--brand)}
+.wrap{max-width:660px;margin:0 auto;padding:0 18px 88px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:44px 0 20px}
+.hero::before{
+  content:"";position:absolute;inset:-160px -30% auto -30%;height:420px;z-index:-1;
+  background:
+    radial-gradient(44% 58% at 22% 30%,rgba(67,56,202,.20),transparent 70%),
+    radial-gradient(42% 58% at 78% 20%,rgba(124,58,237,.16),transparent 72%),
+    radial-gradient(38% 48% at 52% 94%,rgba(194,65,12,.09),transparent 72%);
+  filter:blur(6px);
+}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--brand);
+  background:var(--brand-soft);border:1px solid #dbdffb;border-radius:999px;padding:6px 12px;letter-spacing:-.01em}
+.hero h1{margin:16px 0 10px;font-size:clamp(29px,7.4vw,44px);line-height:1.16;font-weight:850;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--brand),var(--mint) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;letter-spacing:-.01em}
+.stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.stat{display:flex;align-items:baseline;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:13px;
+  padding:8px 12px;box-shadow:var(--shadow-s);font-size:12.5px;color:var(--ink2)}
+.stat b{font-size:15px;font-weight:850;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat.teal b{color:var(--brand)}
+.stat.mint b{color:var(--mint)}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+section{margin-top:14px}
+.pad{padding:20px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sec-title{font-size:13px;font-weight:850;letter-spacing:.02em;color:var(--ink3);margin:0}
+.sec-title .num{display:inline-flex;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand);
+  font-size:11.5px;align-items:center;justify-content:center;margin-right:6px;font-weight:900;vertical-align:1px}
+.sec-sub{font-size:11.5px;color:var(--ink3);margin:-6px 0 14px;line-height:1.5}
+
+/* inputs */
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field > label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:7px}
+.field > label .hint{font-size:11.5px;font-weight:700;color:var(--ink3)}
+.inbox{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;background:#fbfcff;padding:0 14px;transition:.15s}
+.inbox:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(67,56,202,.09)}
+.inbox input{flex:1;min-width:0;border:0;background:transparent;padding:13px 0;font-size:24px;font-weight:850;letter-spacing:-.03em;
+  color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;outline:none;appearance:textfield;-moz-appearance:textfield}
+.inbox input::-webkit-outer-spin-button,.inbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inbox input[type="date"]{font-size:17px;padding:11px 0;font-weight:800;text-align:left}
+.inbox .unit{font-size:13px;font-weight:800;color:var(--ink3);flex:none}
+.inbox.sm input{font-size:17px;padding:10px 0;font-weight:800}
+.presets{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.presets button{border:1px solid var(--line);background:#fbfcff;border-radius:9px;padding:5px 8px;font-size:11.5px;font-weight:800;
+  color:var(--ink2);cursor:pointer;transition:.14s}
+@media (max-width:400px){.presets{gap:5px}.presets button{padding:5px 7px;font-size:11px}}
+.presets button:hover{border-color:#c9d5ea;color:var(--ink)}
+.presets button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.segs.two{grid-template-columns:repeat(2,1fr)}
+.seg{position:relative;display:block;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:11px;padding:10px 4px;font-size:13px;font-weight:800;
+  background:#fbfcff;transition:.14s;color:var(--ink2)}
+.seg input:checked + span{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-deep)}
+.seg:hover span{border-color:#c9d5ea}
+.seg input:focus-visible + span{box-shadow:0 0 0 3px rgba(67,56,202,.18)}
+
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+
+details.more{border-top:1px dashed var(--line);margin-top:16px;padding-top:13px}
+details.more summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--ink3);list-style:none;display:flex;align-items:center;gap:6px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:.15s}
+details.more[open] summary::before{transform:rotate(90deg)}
+details.more .note{font-size:11.5px;color:var(--ink3);margin:8px 0 12px;line-height:1.55}
+.chk{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--ink2);line-height:1.45;cursor:pointer;margin-top:10px}
+.chk input{margin:2px 0 0;width:17px;height:17px;accent-color:var(--brand);flex:none}
+.chk b{color:var(--ink);font-weight:800}
+
+/* result */
+.result{padding:20px;background:linear-gradient(168deg,#12132e,#2a2470 62%,#141a3f);border:0;color:#fff;border-radius:var(--r);box-shadow:0 26px 60px -38px rgba(24,20,80,.9)}
+.res-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.res-label{font-size:12.5px;font-weight:800;color:rgba(255,255,255,.62);letter-spacing:.02em}
+.badge{font-size:11.5px;font-weight:850;border-radius:999px;padding:5px 10px;letter-spacing:-.01em;white-space:nowrap}
+.badge.ok{background:rgba(124,58,237,.28);color:#cfc7ff;border:1px solid rgba(207,199,255,.35)}
+.badge.no{background:rgba(255,146,90,.18);color:#ffc09b;border:1px solid rgba(255,192,155,.35)}
+.res-big{display:flex;align-items:baseline;gap:4px;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.res-big .v{font-size:clamp(38px,10.4vw,54px);font-weight:900;letter-spacing:-.05em;line-height:1.05;
+  background:linear-gradient(100deg,#dcd8ff,#a5b4fc 72%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.res-big .u{font-size:16px;font-weight:800;color:rgba(255,255,255,.72)}
+.res-sub{font-size:12.5px;color:rgba(255,255,255,.62);letter-spacing:-.01em}
+.res-sub b{color:rgba(255,255,255,.92);font-weight:800}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.res-cell{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 12px}
+.res-cell .k{font-size:11px;font-weight:800;color:rgba(255,255,255,.55);letter-spacing:.01em}
+.res-cell .v{font-size:15.5px;font-weight:850;margin-top:3px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.res-cell .d{font-size:10.5px;color:rgba(255,255,255,.45);margin-top:1px}
+.res-cell.win{background:rgba(124,58,237,.20);border-color:rgba(207,199,255,.3)}
+.res-sep{border-top:1px solid rgba(255,255,255,.12);margin:16px 0 14px}
+.res-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:13px;border-top:1px dashed rgba(255,255,255,.18);
+  font-size:12.5px;color:rgba(255,255,255,.65)}
+.res-total b{font-size:19px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.res-note{font-size:11px;color:rgba(255,255,255,.42);margin-top:12px;line-height:1.5}
+
+/* breakdown table */
+.bd{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.bd tr{border-bottom:1px solid #f1f4f9}
+.bd tr:last-child{border-bottom:0}
+.bd td{padding:8px 0;color:var(--ink2)}
+.bd td:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+.bd tr.sum td{border-top:2px solid var(--line);padding-top:10px;font-weight:850;color:var(--ink)}
+.bd tr.sum td:last-child{color:var(--brand-deep);font-size:14.5px}
+.bd .neg{color:var(--amber)}
+
+/* tips */
+.tips{list-style:none;padding:0;margin:14px 0 0}
+.tips li{display:flex;gap:8px;font-size:12.5px;color:var(--ink2);padding:7px 0;line-height:1.5;border-top:1px dashed #eef2f8}
+.tips li:first-child{border-top:0}
+.tips li .ic{flex:none;width:18px;height:18px;border-radius:6px;background:var(--brand-soft);color:var(--brand);font-size:11px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;margin-top:1px}
+.tips li.hot .ic{background:var(--amber-soft);color:var(--amber)}
+.tips b{color:var(--ink);font-weight:850}
+
+/* 최저임금 */
+.mini-result{margin-top:14px;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fbfcff}
+.mr-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--ink3)}
+.mr-big{font-size:24px;font-weight:900;letter-spacing:-.03em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.mr-sub{font-size:12px;color:var(--ink2)}
+
+/* 표 */
+.tblwrap{overflow:auto;border:1px solid var(--line);border-radius:14px;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tbl thead th{background:#f7f9fd;color:var(--ink3);font-size:11px;font-weight:850;padding:9px 12px;
+  text-align:right;border-bottom:1px solid var(--line)}
+.tbl thead th:first-child{text-align:left}
+.tbl td{padding:8px 12px;text-align:right;border-bottom:1px solid #f4f6fa;color:var(--ink2)}
+.tbl td:first-child{text-align:left;font-weight:800;color:var(--ink)}
+.tbl tr.me{background:var(--brand-soft)}
+.tbl tr.me td{color:var(--brand-deep);font-weight:850}
+
+/* faq */
+details.faq{border-top:1px solid #eef2f8;padding:11px 0}
+details.faq:first-of-type{border-top:0}
+details.faq summary{cursor:pointer;font-size:13.5px;font-weight:800;list-style:none;display:flex;gap:8px;align-items:flex-start}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"Q";flex:none;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand);
+  font-size:11px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+
+/* share */
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-size:13.5px;font-weight:850;cursor:pointer;flex:1;transition:.15s;letter-spacing:-.01em}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-deep)}
+.btn.ghost{background:#f1f5fa;color:var(--ink2);border:1px solid var(--line)}
+.btn.ghost:hover{background:#e9eff7}
+
+/* cross link */
+.xlink{display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:16px;text-decoration:none;color:#fff;
+  background:linear-gradient(112deg,#3b5bff,#7b5cff 62%,#a06bff);box-shadow:0 20px 40px -28px rgba(59,91,255,.85);margin-bottom:9px}
+.xlink.green{background:linear-gradient(112deg,#0f766e,#0e9f6e 60%,#65a30d);box-shadow:0 20px 40px -28px rgba(15,118,110,.8)}
+.xlink.blue{background:linear-gradient(112deg,#1f6feb,#0d9f74 95%);box-shadow:0 20px 40px -28px rgba(31,111,235,.8)}
+.xlink .tt{font-size:11px;font-weight:850;letter-spacing:.06em;color:rgba(255,255,255,.72)}
+.xlink .nm{font-size:14px;font-weight:850;letter-spacing:-.02em;margin-top:2px;line-height:1.3}
+.xlink .ar{margin-left:auto;font-size:19px;font-weight:900;opacity:.9}
+.xlink:hover{filter:brightness(1.06)}
+
+/* 파트너스 추천 */
+.disc-top{margin:14px 0 0;font-size:12px;line-height:1.5;color:var(--ink2);letter-spacing:-.01em}
+.ra{padding:17px 18px}
+.ra-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ra-head b{font-size:14.5px;font-weight:850;letter-spacing:-.03em;color:var(--ink)}
+.ra-head span{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--ink3)}
+.ra-sub{margin:4px 0 12px;font-size:12px;color:var(--ink2);line-height:1.55;letter-spacing:-.01em}
+.ra-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ra-item{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:14px;background:#fbfcff;padding:11px 12px;transition:.15s}
+.ra-item:hover{border-color:#c9d5ea;background:#fff;box-shadow:var(--shadow-s)}
+.ra-ico{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:16px;background:var(--brand-soft);color:var(--brand)}
+.ra-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ra-tx{min-width:0}
+.ra-tx b{display:block;font-size:13px;font-weight:850;letter-spacing:-.02em;line-height:1.3}
+.ra-tx i{display:block;font-style:normal;font-size:11px;color:var(--ink3);margin-top:1px;line-height:1.35}
+.ra-go{margin-left:auto;font-size:13px;font-weight:900;color:var(--brand);flex:none}
+.ra-disc{margin:11px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink3);letter-spacing:-.01em}
+@media (max-width:560px){.ra-grid{grid-template-columns:1fr}.ra{padding:15px 16px}}
+
+/* footer */
+.foot{margin-top:26px;font-size:11.5px;color:var(--ink3);line-height:1.7;letter-spacing:-.01em}
+.foot b{color:var(--ink2)}
+.foot ul{margin:8px 0 0;padding-left:16px}
+.foot li{margin-bottom:3px}
+.brandmark{margin-top:18px;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:var(--ink3);flex-wrap:wrap}
+.brandmark .pill{background:#eaf0fa;border-radius:999px;padding:3px 9px;color:var(--ink2)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0d1526;color:#fff;font-size:13px;font-weight:800;
+  padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:50;box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:420px){
+  .res-grid{gap:6px}
+  .res-cell{padding:9px 8px}
+  .res-cell .v{font-size:14px}
+  .grid2{gap:8px}
+  .btn{padding:12px 12px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">2027 최저임금 10,700원 · AI 10만원 실험실 4호</div>
+  <h1>퇴직금 <em>1,379만 원</em>,<br />연차수당은 <em>57만 원</em></h1>
+  <p>평균임금이 통상임금보다 낮으면 <b>통상임금</b>으로 계산합니다. 입사일·월급만 넣으면 3초에.</p>
+  <div class="stats">
+    <div class="stat teal"><b>10,700원</b> 2027 최저임금</div>
+    <div class="stat"><b>209시간</b> 월 기준</div>
+    <div class="stat mint"><b>×30일</b> 평균임금</div>
+  </div>
+  <div class="disc-top">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+</header>
+
+<!-- 1. 근무 정보 -->
+<section class="card pad">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="num">1</span>근무 정보</h2>
+    <div class="sec-title" id="tenureTop" style="font-size:11px">재직 —</div>
+  </div>
+
+  <div class="grid2">
+    <div class="field">
+      <label for="hire">입사일</label>
+      <div class="inbox sm"><input id="hire" type="date" value="2023-01-01" aria-label="입사일" /></div>
+    </div>
+    <div class="field">
+      <label for="last">마지막 근무일 <span class="hint">퇴사일 = 다음 날</span></label>
+      <div class="inbox sm"><input id="last" type="date" value="2026-12-31" aria-label="마지막 근무일" /></div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="pay">월 통상임금 <span class="hint">기본급+고정수당, 세전</span></label>
+    <div class="inbox">
+      <input id="pay" inputmode="numeric" value="3,000,000" aria-label="월 통상임금(원)" />
+      <span class="unit">원</span>
+    </div>
+    <div class="presets" id="payPresets">
+      <button data-v="2500000">250만</button>
+      <button data-v="3000000" class="on">300만</button>
+      <button data-v="4000000">400만</button>
+      <button data-v="5000000">500만</button>
+      <button data-v="7000000">700만</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="lv">미사용 연차 일수 <span class="hint" id="lvHint">근속 4년차 · 발생 16일</span></label>
+    <div class="inbox sm">
+      <input id="lv" inputmode="numeric" value="5" aria-label="미사용 연차 일수" />
+      <span class="unit">일</span>
+    </div>
+    <div class="presets" id="lvPresets">
+      <button data-v="0">0일</button>
+      <button data-v="3">3</button>
+      <button data-v="5" class="on">5</button>
+      <button data-v="10">10</button>
+      <button data-v="15">15</button>
+    </div>
+  </div>
+
+  <details class="more" id="moreBox">
+    <summary>더 정확하게 (3개월 임금 · 상여금 · 소정근로시간)</summary>
+    <div class="note">퇴직금은 퇴사일 이전 3개월 임금총액으로 계산합니다. 상여금·연차수당은 3개월에 받은 만큼이 아니라 <b>1년치의 3/12</b>만 넣습니다.</div>
+
+    <div class="field">
+      <label for="m3">퇴직 전 3개월 동안 받은 임금 <span class="hint">세전 · 수당 포함</span></label>
+      <div class="inbox sm">
+        <input id="m3" inputmode="numeric" value="9,000,000" aria-label="퇴직 전 3개월 임금 총액(원)" />
+        <span class="unit">원</span>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="bonus">연간 상여금 총액</label>
+        <div class="inbox sm"><input id="bonus" inputmode="numeric" value="0" aria-label="연간 상여금 총액(원)" /><span class="unit">원</span></div>
+      </div>
+      <div class="field">
+        <label for="lpay">연간 연차수당 지급액</label>
+        <div class="inbox sm"><input id="lpay" inputmode="numeric" value="0" aria-label="연간 연차수당 지급액(원)" /><span class="unit">원</span></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="wh">1주 소정근로시간</label>
+        <div class="inbox sm"><input id="wh" inputmode="numeric" value="40" aria-label="1주 소정근로시간" /><span class="unit">시간</span></div>
+      </div>
+      <div class="field">
+        <label for="dh">1일 소정근로시간</label>
+        <div class="inbox sm"><input id="dh" inputmode="numeric" value="8" aria-label="1일 소정근로시간" /><span class="unit">시간</span></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="mh">월 통상임금 산정시간 <span class="hint">주 40시간 = 209</span></label>
+      <div class="inbox sm"><input id="mh" inputmode="numeric" value="209" aria-label="월 통상임금 산정시간" /><span class="unit">시간</span></div>
+    </div>
+  </details>
+</section>
+
+<!-- 결과 -->
+<section class="result">
+  <div class="res-top">
+    <div class="res-label">예상 퇴직금 (세전)</div>
+    <span class="badge ok" id="eligBadge">1년 이상 · 지급 대상</span>
+  </div>
+  <div class="res-big"><span class="v" id="seBig">1,379</span><span class="u" id="seUnit">만원</span></div>
+  <div class="res-sub">재직 <b id="tenureTxt">1,461일</b> · 퇴사일 <b id="retireTxt">2027-01-01</b> (마지막 근무일 다음 날)</div>
+
+  <div class="res-grid">
+    <div class="res-cell" id="cellAvg">
+      <div class="k">1일 평균임금</div>
+      <div class="v" id="avgDaily">97,826원</div>
+      <div class="d" id="avgNote">3개월 임금 ÷ 92일</div>
+    </div>
+    <div class="res-cell" id="cellOrd">
+      <div class="k">1일 통상임금</div>
+      <div class="v" id="ordDaily">114,833원</div>
+      <div class="d" id="ordNote">월급 ÷ 209 × 8h</div>
+    </div>
+    <div class="res-cell win" id="cellApply">
+      <div class="k">적용 임금</div>
+      <div class="v" id="applyVal">114,833원</div>
+      <div class="d" id="applyNote">통상임금이 더 큼</div>
+    </div>
+  </div>
+
+  <div class="res-sep"></div>
+
+  <div class="res-top">
+    <div class="res-label">미사용 연차수당 (세전)</div>
+    <span class="badge ok" id="lvBadge">미사용 5일</span>
+  </div>
+  <div class="res-big"><span class="v" id="lvBig">574,163</span><span class="u" id="lvUnit">원</span></div>
+  <div class="res-sub">1일 통상임금 <b id="lvDaily">114,833원</b> × <b id="lvDays">5일</b></div>
+
+  <div class="res-total"><span>퇴직금 + 연차수당 합계</span><b id="sumTotal">1,436만 3,544원</b></div>
+  <div class="res-note" id="resNote">세전 기준 · 실제 금액은 회사 급여 규정과 정산 시점에 따라 달라질 수 있습니다.</div>
+</section>
+
+<!-- 2. 계산 과정 -->
+<section class="card pad">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="num">2</span>어떻게 계산했나</h2>
+    <div class="sec-title" id="basisLabel" style="font-size:11px">평균임금 · 통상임금 비교</div>
+  </div>
+
+  <table class="bd" aria-label="퇴직금 계산 과정">
+    <tbody>
+      <tr><td>재직일수 <span style="color:var(--ink3)">(퇴사일 − 입사일)</span></td><td id="bdTenure">1,461일</td></tr>
+      <tr><td>퇴직 전 3개월 <span style="color:var(--ink3)" id="bdRange">2026-10-01 ~ 2026-12-31</span></td><td id="bdDays">92일</td></tr>
+      <tr><td>3개월 매월 지급 임금</td><td id="bdM3">9,000,000원</td></tr>
+      <tr><td>+ 상여금 가산 (연간 × 3/12)</td><td id="bdBonus">0원</td></tr>
+      <tr><td>+ 연차수당 가산 (연간 × 3/12)</td><td id="bdLpay">0원</td></tr>
+      <tr><td>3개월 임금총액</td><td id="bdTotalPay">9,000,000원</td></tr>
+      <tr><td>1일 평균임금 = 임금총액 ÷ 총일수</td><td id="bdAvg">97,826원</td></tr>
+      <tr><td>1일 통상임금 = 월 통상임금 ÷ 기준시간 × 1일 소정근로</td><td id="bdOrd">114,833원</td></tr>
+      <tr><td><b>적용 임금</b> <span style="color:var(--ink3)">(둘 중 큰 값)</span></td><td id="bdApply">114,833원</td></tr>
+      <tr class="sum"><td>퇴직금 = 적용 임금 × 30일 × 재직일수 ÷ 365</td><td id="bdSev">1,378만 9,382원</td></tr>
+    </tbody>
+  </table>
+
+  <ul class="tips" id="tips"></ul>
+</section>
+
+<!-- 3. 연차수당 -->
+<section class="card pad">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="num">3</span>연차수당 계산</h2>
+    <div class="sec-title" id="lvBasis" style="font-size:11px">1일 통상임금 × 미사용 일수</div>
+  </div>
+  <table class="bd" aria-label="연차수당 계산 과정">
+    <tbody>
+      <tr><td>1일 통상임금 <span style="color:var(--ink3)">(월 통상임금 ÷ 기준시간 × 1일 소정근로)</span></td><td id="lvBdDaily">114,833원</td></tr>
+      <tr><td>미사용 연차 일수</td><td id="lvBdDays">5일</td></tr>
+      <tr class="sum"><td>연차수당 = 1일 통상임금 × 미사용 일수</td><td id="lvBdSum">574,163원</td></tr>
+    </tbody>
+  </table>
+  <p class="sec-sub" style="margin-top:12px;margin-bottom:0">
+    연차수당은 퇴직금과 달리 <b>평균임금이 아니라 통상임금</b>으로 계산합니다. 1년 이상 근무자는 15일이 기본이고, 3년 이상은 최초 1년을 초과하는 매 2년마다 1일씩 늘어 최대 25일입니다. 1년 미만은 1개월 개근 시 1일(최대 11일).
+  </p>
+</section>
+
+<!-- 4. 2027 최저임금 -->
+<section class="card pad">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="num">4</span>2027 최저임금 체크</h2>
+    <div class="sec-title" style="font-size:11px">시급 10,700원 · 월 2,236,300원</div>
+  </div>
+  <div class="mini-result">
+    <div class="mr-head"><span>내 시급 (월 통상임금 ÷ 209시간)</span><span id="minBadge" class="badge ok" style="background:var(--brand-soft);color:var(--brand-deep)">최저임금 이상</span></div>
+    <div class="mr-big" id="myHourly">14,354원</div>
+    <div class="mr-sub" id="myHourlySub">2027 최저임금 10,700원의 <b>134%</b> — 월 환산 최저임금 2,236,300원보다 763,700원 높아요.</div>
+  </div>
+  <ul class="tips">
+    <li><span class="ic">·</span><span>2027년 최저임금은 <b>시급 10,700원</b>(고용노동부 고시 제2026-60호, 2026.8.5.) — 2027.1.1.~12.31. 적용. 월 환산 <b>2,236,300원</b>(주 40시간·209시간 기준, 주휴 포함).</span></li>
+    <li><span class="ic">·</span><span>최저임금은 <b>매월 1회 이상 정기적으로 지급하는 임금</b>을 기준으로 봅니다. 연장·야간·휴일근로 수당, 연차수당은 산입되지 않아요.</span></li>
+  </ul>
+</section>
+
+<!-- 5. 연차 발생일수 -->
+<section class="card pad">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="num">5</span>연차 발생일수 표 (근로기준법 제60조)</h2>
+  </div>
+  <div class="tblwrap">
+    <table class="tbl" aria-label="근속 연수별 연차 발생일수">
+      <thead><tr><th>근속</th><th>발생 연차</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td>1년 미만</td><td>최대 11일</td><td style="text-align:left">1개월 개근 시 1일</td></tr>
+        <tr><td>1년 ~ 2년</td><td>15일</td><td style="text-align:left">1년간 80% 이상 출근</td></tr>
+        <tr><td>3년 ~ 4년</td><td>16일</td><td style="text-align:left">매 2년마다 +1일</td></tr>
+        <tr><td>5년 ~ 6년</td><td>17일</td><td style="text-align:left"></td></tr>
+        <tr><td>7년 ~ 8년</td><td>18일</td><td style="text-align:left"></td></tr>
+        <tr><td>9년 ~ 10년</td><td>19일</td><td style="text-align:left"></td></tr>
+        <tr><td>11년 ~ 12년</td><td>20일</td><td style="text-align:left"></td></tr>
+        <tr><td>15년 ~ 16년</td><td>22일</td><td style="text-align:left"></td></tr>
+        <tr><td>19년 ~ 20년</td><td>24일</td><td style="text-align:left"></td></tr>
+        <tr><td>21년 이상</td><td>25일</td><td style="text-align:left">한도</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sec-sub" style="margin-top:10px;margin-bottom:0">근속연수는 재직일수 ÷ 365의 정수 부분으로 봅니다. 회사의 회계연도 기준·입사일 기준에 따라 발생일이 1~2일 차이 날 수 있어요.</p>
+</section>
+
+<!-- 6. 제휴 추천 -->
+<section class="card ra" aria-label="쿠팡 파트너스 제휴 추천">
+  <div class="ra-head"><b>퇴직금 받으면, 다음은 재테크?</b><span>제휴 추천</span></div>
+  <p class="ra-sub">목돈이 생겼다면 굴리는 방법도 같이 알아두세요.</p>
+  <div class="ra-grid">
+    <a class="ra-item" href="https://link.coupang.com/a/jsThGGWWE9" target="_blank" rel="noopener sponsored">
+      <div class="ra-ico"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2Z"/><path d="M8 7h7M8 11h7"/></svg></div>
+      <div class="ra-tx"><b>거래량 투자 기법</b><i>재테크 입문 도서</i></div>
+      <div class="ra-go">→</div>
+    </a>
+    <a class="ra-item" href="https://link.coupang.com/a/jsTkynQm28" target="_blank" rel="noopener sponsored">
+      <div class="ra-ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg></div>
+      <div class="ra-tx"><b>재테크 추천</b><i>쿠팡 검색</i></div>
+      <div class="ra-go">→</div>
+    </a>
+  </div>
+  <p class="ra-disc">※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 계산 결과에는 영향을 주지 않습니다.</p>
+</section>
+
+<!-- 7. 공유 -->
+<section class="card pad">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="num">6</span>결과 공유하기</h2>
+  </div>
+  <div class="btn-row">
+    <button class="btn primary" id="copyBtn">결과 링크 복사</button>
+    <button class="btn ghost" id="resetBtn">기본값으로</button>
+  </div>
+  <div style="margin-top:10px;font-size:11.5px;color:var(--ink3)">내 조건이 담긴 주소가 복사돼요. 단톡방에 붙이면 상대도 같은 숫자로 열립니다.</div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="card pad">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="num">7</span>자주 묻는 질문</h2>
+  </div>
+  <details class="faq"><summary>퇴직금은 언제까지 받아야 하나요?</summary><div class="a">지급 사유가 발생한 날(퇴사일)부터 14일 이내에 지급하는 것이 원칙입니다(근로자퇴직급여 보장법 제9조). 당사자 합의가 있으면 기간을 연장할 수 있습니다.</div></details>
+  <details class="faq"><summary>1년을 못 채우면 퇴직금이 없나요?</summary><div class="a">네. 계속 근로기간이 1년 미만이거나 1주 평균 소정근로시간이 15시간 미만이면 퇴직급여(퇴직금·퇴직연금)가 발생하지 않습니다. 다만 미사용 연차수당은 요건(1주 15시간 이상)을 채우면 받을 수 있습니다.</div></details>
+  <details class="faq"><summary>평균임금이 통상임금보다 낮으면 어떻게 되나요?</summary><div class="a">근로기준법 제2조 제2항에 따라 <b>통상임금</b>을 평균임금으로 봅니다. 이 계산기는 두 금액을 각각 계산해서 큰 값을 적용합니다(화면의 ‘적용 임금’ 칸).</div></details>
+  <details class="faq"><summary>상여금과 연차수당은 어떻게 넣나요?</summary><div class="a">그 3개월 동안 실제로 받은 금액이 아니라 <b>1년치 총액의 3/12</b>를 평균임금에 산입합니다(근로기준법 시행령 제2조). 그래서 [더 정확하게]에서 ‘연간 상여금 총액’과 ‘연간 연차수당 지급액’으로 1년치를 넣습니다. 퇴직하면서 정산하는 연차수당은 산입하지 않습니다.</div></details>
+  <details class="faq"><summary>퇴사일은 마지막 근무일인가요?</summary><div class="a">고용노동부 퇴직금 계산기는 <b>퇴사일을 마지막 근무일의 다음 날</b>로 보고, 재직일수 = 퇴사일 − 입사일로 계산합니다. 예를 들어 2026-12-31이 마지막 근무일이면 퇴사일은 2027-01-01입니다.</div></details>
+  <details class="faq"><summary>퇴직소득세는 반영되나요?</summary><div class="a">이 계산기는 <b>세전</b> 퇴직금·연차수당만 계산합니다. 퇴직소득세는 근속연수·퇴직금 규모에 따라 달라 따로 떼고 계산해야 합니다.</div></details>
+</section>
+
+<section>
+  <a class="xlink green" href="https://qnrtjd96.github.io/salary-2027/" target="_blank" rel="noopener">
+    <div>
+      <div class="tt">3호 웹툴</div>
+      <div class="nm">2027 연봉 실수령액 계산기 — 이직 손익 시뮬레이터</div>
+    </div>
+    <div class="ar">→</div>
+  </a>
+  <a class="xlink blue" href="https://qnrtjd96.github.io/card-tax-2026/" target="_blank" rel="noopener">
+    <div>
+      <div class="tt">2호 웹툴</div>
+      <div class="nm">2026 연말정산 카드 황금비율 계산기 — 12월에 뭘 써야 하나</div>
+    </div>
+    <div class="ar">→</div>
+  </a>
+  <a class="xlink" href="https://qnrtjd96.github.io/yeonyu-2027/" target="_blank" rel="noopener">
+    <div>
+      <div class="tt">1호 웹툴</div>
+      <div class="nm">2027 연차·황금연휴 계산기 — 연차 3일로 열흘</div>
+    </div>
+    <div class="ar">→</div>
+  </a>
+</section>
+
+<div class="foot">
+  <b>적용 기준 (2026-12-18 확인)</b>
+  <ul>
+    <li><b>퇴직금</b> — 근로자퇴직급여 보장법 제8조: 계속근로기간 1년에 대하여 30일분 이상의 평균임금. 지급 요건은 1년 이상 계속 근로·1주 소정근로 15시간 이상(같은 법 제4조). 계산식은 1일 평균임금 × 30일 × 재직일수 ÷ 365(같은 법 시행령 제5조).</li>
+    <li><b>평균임금</b> — 근로기준법 제2조 제1항 제6호: 산정사유가 발생한 날 이전 3개월 동안 지급된 임금총액 ÷ 그 기간의 총일수. 이 금액이 통상임금보다 적으면 통상임금을 평균임금으로 봅니다(제2조 제2항).</li>
+    <li><b>3개월 임금총액</b> — 매월 지급 임금 + 연간 상여금 × 3/12 + 연간 연차수당 × 3/12 (근로기준법 시행령 제2조, 고용노동부 해석). 퇴사일은 마지막 근무일의 다음 날, 재직일수 = 퇴사일 − 입사일.</li>
+    <li><b>통상임금</b> — 근로기준법 시행령 제6조: 월 통상임금 ÷ 월 통상임금 산정 기준시간 수(주 40시간 = 209시간) × 1일 소정근로시간(8시간).</li>
+    <li><b>연차수당</b> — 미사용 연차일수 × 1일 통상임금. 연차 발생일수는 근로기준법 제60조(1년 15일, 3년 이상 매 2년 +1일, 최대 25일, 1년 미만 최대 11일).</li>
+    <li><b>2027 최저임금</b> — 시급 10,700원, 월 환산 2,236,300원(주 40시간·209시간, 주휴 포함), 고용노동부 고시 제2026-60호(2026.8.5.), 2027.1.1.~12.31. 적용.</li>
+  </ul>
+  <b style="display:block;margin-top:12px">계산의 한계</b>
+  <ul>
+    <li>세전 금액 기준이며 퇴직소득세·연차수당 소득세는 반영하지 않았습니다.</li>
+    <li>육아휴직 등 평균임금 산정에서 제외되는 기간, 격일제·교대제의 통상임금 산정, 회사의 취업규칙·단체협약·취업규칙상 평균임금 기준은 반영하지 않습니다.</li>
+    <li>연차 사용촉진제도(근로기준법 제61조)를 시행한 경우 미사용 연차수당이 발생하지 않을 수 있습니다.</li>
+    <li>노무·세무 자문이 아닙니다. 실제 지급액은 회사 급여 규정과 고용노동부·공단의 정산 결과가 우선입니다.</li>
+  </ul>
+  <div class="brandmark"><span class="pill">AI 10만원 실험실</span> 실험 4호 · 운영비 0원 · 광고 배너 없음</div>
+  <div class="brandmark" style="margin-top:6px">이 페이지에는 쿠팡 파트너스 등 제휴 링크나 자체 디지털 상품이 포함될 수 있으며, 링크를 통한 구매 시 수수료를 받을 수 있습니다. 계산 결과에는 영향을 주지 않습니다.</div>
+</div>
+</div>
+
+<div class="toast" id="toast">복사했어요</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var SITE_URL = "https://qnrtjd96.github.io/leave-pay-2027/";
+  var MIN_WAGE_2027 = 10700;      // 고용노동부 고시 제2026-60호 (2026.8.5.)
+  var MIN_WAGE_MONTH = 2236300;   // 10,700 × 209시간
+
+  /* ---------- 숫자 ---------- */
+  function digits(s){ return String(s||"").replace(/[^0-9]/g,""); }
+  function comma(n){ return Number(n||0).toLocaleString("ko-KR"); }
+  function fmtWon(v){
+    v = Math.round(v);
+    if (v <= 0) return "0원";
+    var man = Math.floor(v/10000), rest = v%10000;
+    if (man === 0) return comma(rest) + "원";
+    if (rest === 0) return comma(man) + "만원";
+    return comma(man) + "만 " + comma(rest) + "원";
+  }
+  function fmtBig(v){
+    v = Math.round(v);
+    if (v <= 0) return ["0","원"];
+    var man = Math.floor(v/10000), rest = v%10000;
+    if (man === 0) return [comma(rest),"원"];
+    if (rest === 0) return [comma(man),"만원"];
+    return [comma(man),"만 " + comma(rest) + "원"];
+  }
+
+  /* ---------- 날짜 유틸 (UTC 기준으로 일관되게) ---------- */
+  function parseDate(s){
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return null;
+    return new Date(Date.UTC(+m[1], +m[2]-1, +m[3]));
+  }
+  function fmtDate(d){
+    var y = d.getUTCFullYear(), m = String(d.getUTCMonth()+1).padStart(2,"0"), dd = String(d.getUTCDate()).padStart(2,"0");
+    return y + "-" + m + "-" + dd;
+  }
+  function addDays(d, n){ return new Date(d.getTime() + n*86400000); }
+  function addMonthsClamped(d, months){
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + months, day = d.getUTCDate();
+    var targetY = y + Math.floor(m/12); var targetM = ((m % 12) + 12) % 12;
+    var lastDay = new Date(Date.UTC(targetY, targetM+1, 0)).getUTCDate();
+    return new Date(Date.UTC(targetY, targetM, Math.min(day, lastDay)));
+  }
+  function daysBetween(a, b){ return Math.round((b.getTime() - a.getTime()) / 86400000); }
+
+  /* ---------- 입력 상태 ---------- */
+  var state = {
+    hire: "2023-01-01", last: "2026-12-31", pay: 3000000, lv: 5,
+    m3: 9000000, bonus: 0, lpay: 0, wh: 40, dh: 8, mh: 209
+  };
+
+  function readParams(){
+    var p = new URLSearchParams(location.search);
+    function num(k, d){ var v = p.get(k); if (v === null) return d; var n = Number(digits(v)); return isNaN(n) ? d : n; }
+    var h = p.get("hire"), l = p.get("last");
+    if (h && parseDate(h)) state.hire = h;
+    if (l && parseDate(l)) state.last = l;
+    state.pay = num("pay", state.pay);
+    state.lv = num("lv", state.lv);
+    state.m3 = num("m3", state.m3);
+    state.bonus = num("bonus", state.bonus);
+    state.lpay = num("lpay", state.lpay);
+    state.wh = num("wh", state.wh);
+    state.dh = num("dh", state.dh);
+    state.mh = num("mh", state.mh);
+    if (state.mh <= 0) state.mh = 209;
+    if (state.dh <= 0) state.dh = 8;
+  }
+  function paramUrl(){
+    var q = "hire=" + state.hire + "&last=" + state.last + "&pay=" + state.pay + "&lv=" + state.lv
+      + "&m3=" + state.m3 + "&bonus=" + state.bonus + "&lpay=" + state.lpay
+      + "&wh=" + state.wh + "&dh=" + state.dh + "&mh=" + state.mh;
+    return SITE_URL + "?" + q;
+  }
+
+  /* ---------- 계산 (reference_calc.py와 동일 로직) ---------- */
+  function annualLeaveDays(tenureDays){
+    if (tenureDays < 365) return null;               // 1년 미만: 최대 11일(별도 규정)
+    var n = Math.floor(tenureDays / 365);            // 근속연수
+    if (n < 3) return 15;
+    return Math.min(25, 15 + Math.floor((n - 1) / 2));
+  }
+
+  function compute(){
+    var hire = parseDate(state.hire) || parseDate("2023-01-01");
+    var last = parseDate(state.last) || parseDate("2026-12-31");
+    var retire = addDays(last, 1);                    // 퇴사일 = 마지막 근무일 다음 날
+    var tenure = daysBetween(hire, retire);
+    var eligible = tenure >= 365 && state.wh >= 15;
+
+    var start3 = addMonthsClamped(retire, -3);        // 퇴직일 이전 3개월 시작
+    var days3 = Math.max(1, daysBetween(start3, retire));   // 3개월 총일수 (retire 전일까지)
+    var bonusAdd = state.bonus * 3 / 12;
+    var lpayAdd = state.lpay * 3 / 12;
+    var totalPay = state.m3 + bonusAdd + lpayAdd;
+
+    var avgDaily = totalPay / days3;
+    var ordHourly = state.pay / state.mh;
+    var ordDaily = ordHourly * state.dh;
+    var applyDaily = Math.max(avgDaily, ordDaily);
+    var applyIsOrd = ordDaily >= avgDaily;
+
+    var severance = eligible ? applyDaily * 30 * tenure / 365 : 0;
+
+    var leaveEligible = state.wh >= 15;
+    var leavePay = leaveEligible ? state.lv * ordDaily : 0;
+
+    return {
+      retire: retire, tenure: tenure, eligible: eligible, days3: days3,
+      start3: start3, end3: addDays(retire, -1),
+      totalPay: totalPay, bonusAdd: bonusAdd, lpayAdd: lpayAdd,
+      avgDaily: avgDaily, ordHourly: ordHourly, ordDaily: ordDaily,
+      applyDaily: applyDaily, applyIsOrd: applyIsOrd,
+      severance: severance, leavePay: leavePay, leaveEligible: leaveEligible,
+      annualDays: annualLeaveDays(tenure)
+    };
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render(){
+    var r = compute();
+
+    // headline numbers
+    var sb = fmtBig(r.severance);
+    $("seBig").textContent = sb[0]; $("seUnit").textContent = sb[1];
+    $("tenureTxt").textContent = comma(r.tenure) + "일";
+    $("retireTxt").textContent = fmtDate(r.retire);
+    $("tenureTop").textContent = "재직 " + comma(r.tenure) + "일" + (r.annualDays ? " · " + r.annualDays + "일 발생" : "");
+    $("lvHint").textContent = r.annualDays ? ("근속 " + Math.floor(r.tenure/365) + "년차 · 발생 " + r.annualDays + "일")
+                                            : "1년 미만 · 최대 11일(1개월 개근)";
+
+    var badge = $("eligBadge");
+    if (r.eligible) { badge.className = "badge ok"; badge.textContent = "1년 이상 · 지급 대상"; }
+    else if (state.wh < 15) { badge.className = "badge no"; badge.textContent = "주 15시간 미만 — 퇴직금 없음"; }
+    else { badge.className = "badge no"; badge.textContent = "1년 미만 — 퇴직금 없음"; }
+
+    $("avgDaily").textContent = fmtWon(r.avgDaily);
+    $("avgNote").textContent = "3개월 임금 ÷ " + comma(r.days3) + "일";
+    $("ordDaily").textContent = fmtWon(r.ordDaily);
+    $("ordNote").textContent = "월급 ÷ " + comma(state.mh) + " × " + state.dh + "h";
+    $("applyVal").textContent = fmtWon(r.applyDaily);
+    $("applyNote").textContent = r.applyIsOrd ? "통상임금이 더 큼" : "평균임금이 더 큼";
+    $("cellAvg").classList.toggle("win", !r.applyIsOrd);
+    $("cellOrd").classList.toggle("win", r.applyIsOrd);
+    $("basisLabel").textContent = r.applyIsOrd ? "통상임금이 더 커 통상임금 적용" : "평균임금이 더 커 평균임금 적용";
+
+    var lb = fmtBig(r.leavePay);
+    $("lvBig").textContent = lb[0]; $("lvUnit").textContent = lb[1];
+    $("lvDaily").textContent = fmtWon(r.ordDaily);
+    $("lvDays").textContent = state.lv + "일";
+    var lvBadge = $("lvBadge");
+    if (!r.leaveEligible) { lvBadge.className = "badge no"; lvBadge.textContent = "주 15시간 미만 — 연차 없음"; }
+    else { lvBadge.className = "badge ok"; lvBadge.textContent = "미사용 " + state.lv + "일"; }
+
+    var sum = r.severance + r.leavePay;
+    $("sumTotal").textContent = fmtWon(sum);
+
+    $("bdTenure").textContent = comma(r.tenure) + "일";
+    $("bdRange").textContent = fmtDate(r.start3) + " ~ " + fmtDate(r.end3);
+    $("bdDays").textContent = comma(r.days3) + "일";
+    $("bdM3").textContent = fmtWon(state.m3);
+    $("bdBonus").textContent = fmtWon(r.bonusAdd);
+    $("bdLpay").textContent = fmtWon(r.lpayAdd);
+    $("bdTotalPay").textContent = fmtWon(r.totalPay);
+    $("bdAvg").textContent = fmtWon(r.avgDaily);
+    $("bdOrd").textContent = fmtWon(r.ordDaily);
+    $("bdApply").textContent = fmtWon(r.applyDaily);
+    var bdSev = $("bdSev");
+    bdSev.textContent = r.eligible ? fmtWon(r.severance) : "지급 대상 아님 (0원)";
+
+    $("lvBdDaily").textContent = fmtWon(r.ordDaily);
+    $("lvBdDays").textContent = state.lv + "일";
+    $("lvBdSum").textContent = fmtWon(r.leavePay);
+
+    // 2027 최저임금 체크
+    $("myHourly").textContent = fmtWon(r.ordHourly);
+    var pct = Math.round(r.ordHourly / MIN_WAGE_2027 * 100);
+    var gap = state.pay - MIN_WAGE_MONTH;
+    var mb = $("minBadge");
+    if (r.ordHourly >= MIN_WAGE_2027) {
+      mb.textContent = "최저임금 이상";
+      mb.style.background = "var(--brand-soft)"; mb.style.color = "var(--brand-deep)";
+      $("myHourlySub").innerHTML = "2027 최저임금 10,700원의 <b>" + pct + "%</b> — 월 환산 최저임금 2,236,300원보다 " + comma(gap) + "원 높아요.";
+    } else {
+      mb.textContent = "최저임금 미달";
+      mb.style.background = "var(--amber-soft)"; mb.style.color = "var(--amber)";
+      $("myHourlySub").innerHTML = "2027 최저임금 10,700원보다 <b>" + comma(MIN_WAGE_2027 - r.ordHourly) + "원 낮아요</b> — 최저임금법 위반 소지가 있어요.";
+    }
+
+    // tips
+    var tips = [];
+    if (!r.eligible) {
+      if (state.wh < 15) tips.push({hot:true, html:"1주 소정근로시간이 <b>15시간 미만</b>이면 퇴직금이 발생하지 않습니다."});
+      else tips.push({hot:true, html:"계속 근로기간이 <b>1년 미만</b>(" + comma(r.tenure) + "일)이면 퇴직금이 발생하지 않습니다."});
+    } else {
+      if (r.applyIsOrd) tips.push({hot:true, html:"1일 평균임금(" + fmtWon(r.avgDaily) + ")이 1일 통상임금(" + fmtWon(r.ordDaily) + ")보다 낮아, <b>통상임금으로 퇴직금을 계산</b>했어요(근로기준법 제2조 제2항)."});
+      else tips.push({html:"1일 평균임금(" + fmtWon(r.avgDaily) + ")이 1일 통상임금(" + fmtWon(r.ordDaily) + ")보다 커서 <b>평균임금으로 계산</b>했어요."});
+      tips.push({html:"재직 " + comma(r.tenure) + "일 = " + Math.floor(r.tenure/365) + "년 " + Math.floor((r.tenure%365)/30) + "개월 " + (r.tenure%30) + "일. 1년마다 <b>30일분 평균임금</b>이 쌓입니다."});
+    }
+    if (state.bonus > 0 || state.lpay > 0) {
+      tips.push({html:"상여금·연차수당은 그 3개월에 받은 금액이 아니라 <b>1년치의 3/12</b>만 3개월 임금에 넣습니다(시행령 제2조)."});
+    }
+    if (state.wh >= 15) {
+      if (r.annualDays) tips.push({html:"근속 " + Math.floor(r.tenure/365) + "년차 발생 연차는 약 <b>" + r.annualDays + "일</b>. 미사용 " + state.lv + "일 × 1일 통상임금 = <b>" + fmtWon(r.leavePay) + "</b>."});
+      tips.push({html:"연차수당은 평균임금이 아니라 <b>1일 통상임금</b>으로 계산합니다. 사용촉진제도(근로기준법 제61조)를 시행했으면 미사용 연차수당이 없을 수 있어요."});
+    }
+    var html = "";
+    tips.slice(0,4).forEach(function(t){
+      html += '<li' + (t.hot ? ' class="hot"' : '') + '><span class="ic">' + (t.hot ? '!' : '·') + '</span><span>' + t.html + '</span></li>';
+    });
+    $("tips").innerHTML = html;
+
+    // save state for URL
+    document.title = "2027 연차수당·퇴직금 계산기 — 퇴직금 " + fmtWon(r.severance).replace(/ /g,"") + " · 연차수당 " + fmtWon(r.leavePay).replace(/ /g,"");
+  }
+
+  /* ---------- 입력 바인딩 ---------- */
+  function bindNum(id, key, isComma){
+    var el = $(id);
+    el.addEventListener("input", function(){
+      var n = Number(digits(el.value)) || 0;
+      state[key] = n;
+      if (isComma) {
+        var pos = el.selectionStart;
+        el.value = comma(n);
+      }
+      render();
+    });
+    el.addEventListener("change", function(){
+      var n = Number(digits(el.value)) || 0;
+      if (isComma) el.value = comma(n);
+      state[key] = n;
+      document.querySelectorAll("#payPresets button").forEach(function(b){
+        if (key === "pay") b.classList.toggle("on", Number(b.dataset.v) === state.pay);
+      });
+      document.querySelectorAll("#lvPresets button").forEach(function(b){
+        if (key === "lv") b.classList.toggle("on", Number(b.dataset.v) === state.lv);
+      });
+      render();
+    });
+  }
+
+  function syncInputs(){
+    $("hire").value = state.hire;
+    $("last").value = state.last;
+    $("pay").value = comma(state.pay);
+    $("lv").value = state.lv;
+    $("m3").value = comma(state.m3);
+    $("bonus").value = comma(state.bonus);
+    $("lpay").value = comma(state.lpay);
+    $("wh").value = state.wh;
+    $("dh").value = state.dh;
+    $("mh").value = state.mh;
+    document.querySelectorAll("#payPresets button").forEach(function(b){ b.classList.toggle("on", Number(b.dataset.v) === state.pay); });
+    document.querySelectorAll("#lvPresets button").forEach(function(b){ b.classList.toggle("on", Number(b.dataset.v) === state.lv); });
+  }
+
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("on"); }, 2000);
+  }
+
+  function init(){
+    readParams();
+    syncInputs();
+
+    $("hire").addEventListener("change", function(){ if (parseDate(this.value)) { state.hire = this.value; render(); } });
+    $("last").addEventListener("change", function(){ if (parseDate(this.value)) { state.last = this.value; render(); } });
+    bindNum("pay", "pay", true);
+    bindNum("lv", "lv", false);
+    bindNum("m3", "m3", true);
+    bindNum("bonus", "bonus", true);
+    bindNum("lpay", "lpay", true);
+    bindNum("wh", "wh", false);
+    bindNum("dh", "dh", false);
+    bindNum("mh", "mh", false);
+
+    $("payPresets").addEventListener("click", function(e){
+      var b = e.target.closest("button"); if (!b) return;
+      state.pay = Number(b.dataset.v); $("pay").value = comma(state.pay);
+      this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); });
+      render();
+    });
+    $("lvPresets").addEventListener("click", function(e){
+      var b = e.target.closest("button"); if (!b) return;
+      state.lv = Number(b.dataset.v); $("lv").value = state.lv;
+      this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); });
+      render();
+    });
+
+    $("copyBtn").addEventListener("click", function(){
+      var url = paramUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){ toast("결과 링크를 복사했어요"); }, function(){ toast(url); });
+      } else { toast(url); }
+    });
+    $("resetBtn").addEventListener("click", function(){
+      state = { hire:"2023-01-01", last:"2026-12-31", pay:3000000, lv:5, m3:9000000, bonus:0, lpay:0, wh:40, dh:8, mh:209 };
+      syncInputs(); render(); toast("기본값으로 돌렸어요");
+    });
+
+    render();
+  }
+
+  window.__compute = compute;
+  window.__state = state;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# https://qnrtjd96.github.io/leave-pay-2027/
+User-agent: *
+Allow: /
+
+Sitemap: https://qnrtjd96.github.io/leave-pay-2027/sitemap.xml
