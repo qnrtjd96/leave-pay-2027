@@ -5,6 +5,8 @@
 
 - 라이브: <https://qnrtjd96.github.io/leave-pay-2027/>
 - 자매 도구: [1호 연차·황금연휴](https://qnrtjd96.github.io/yeonyu-2027/) · [2호 연말정산 카드](https://qnrtjd96.github.io/card-tax-2026/) · [3호 연봉 실수령액](https://qnrtjd96.github.io/salary-2027/)
+- 검은망고: <https://www.mangomarket.ai.kr/service/leave-pay-2027>
+- 드림보트: <https://dreamboat.kr/u/ai10k_lab/p/2027-%EC%97%B0%EC%B0%A8%EC%88%98%EB%8B%B9%ED%87%B4%EC%A7%81%EA%B8%88-%EA%B3%84%EC%82%B0%EA%B8%B0>
 
 ## 무엇을 계산하나
 
