@@ -330,6 +330,7 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
   <details class="more" id="moreBox">
     <summary>더 정확하게 (3개월 임금 · 상여금 · 소정근로시간)</summary>
     <div class="note">퇴직금은 퇴사일 이전 3개월 임금총액으로 계산합니다. 상여금·연차수당은 3개월에 받은 만큼이 아니라 <b>1년치의 3/12</b>만 넣습니다.</div>
+    <div class="note" id="m3AutoNote">‘퇴직 전 3개월 동안 받은 임금’은 위 <b>월 통상임금 × 3</b>으로 자동으로 채워집니다. 실제 3개월 임금이 다르면 이 칸을 직접 고쳐 주세요(그 뒤로는 직접 넣은 값으로 계산).</div>
 
     <div class="field">
       <label for="m3">퇴직 전 3개월 동안 받은 임금 <span class="hint">세전 · 수당 포함</span></label>
@@ -481,7 +482,9 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
         <tr><td>7년 ~ 8년</td><td>18일</td><td style="text-align:left"></td></tr>
         <tr><td>9년 ~ 10년</td><td>19일</td><td style="text-align:left"></td></tr>
         <tr><td>11년 ~ 12년</td><td>20일</td><td style="text-align:left"></td></tr>
+        <tr><td>13년 ~ 14년</td><td>21일</td><td style="text-align:left"></td></tr>
         <tr><td>15년 ~ 16년</td><td>22일</td><td style="text-align:left"></td></tr>
+        <tr><td>17년 ~ 18년</td><td>23일</td><td style="text-align:left"></td></tr>
         <tr><td>19년 ~ 20년</td><td>24일</td><td style="text-align:left"></td></tr>
         <tr><td>21년 이상</td><td>25일</td><td style="text-align:left">한도</td></tr>
       </tbody>
@@ -634,7 +637,7 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
   /* ---------- 입력 상태 ---------- */
   var state = {
     hire: "2023-01-01", last: "2026-12-31", pay: 3000000, lv: 5,
-    m3: 9000000, bonus: 0, lpay: 0, wh: 40, dh: 8, mh: 209
+    m3: 9000000, m3Auto: true, bonus: 0, lpay: 0, wh: 40, dh: 8, mh: 209
   };
 
   function readParams(){
@@ -653,6 +656,14 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
     state.mh = num("mh", state.mh);
     if (state.mh <= 0) state.mh = 209;
     if (state.dh <= 0) state.dh = 8;
+    if (p.get("m3") === null) { state.m3 = state.pay * 3; state.m3Auto = true; }
+    else { state.m3Auto = (state.m3 === state.pay * 3); }
+  }
+  function syncM3FromPay(){
+    if (state.m3Auto) {
+      state.m3 = state.pay * 3;
+      var el = $("m3"); if (el) el.value = comma(state.m3);
+    }
   }
   function paramUrl(){
     var q = "hire=" + state.hire + "&last=" + state.last + "&pay=" + state.pay + "&lv=" + state.lv
@@ -813,12 +824,16 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
         var pos = el.selectionStart;
         el.value = comma(n);
       }
+      if (key === "pay") syncM3FromPay();
+      if (key === "m3") state.m3Auto = (state.m3 === state.pay * 3);
       render();
     });
     el.addEventListener("change", function(){
       var n = Number(digits(el.value)) || 0;
       if (isComma) el.value = comma(n);
       state[key] = n;
+      if (key === "pay") syncM3FromPay();
+      if (key === "m3") state.m3Auto = (state.m3 === state.pay * 3);
       document.querySelectorAll("#payPresets button").forEach(function(b){
         if (key === "pay") b.classList.toggle("on", Number(b.dataset.v) === state.pay);
       });
@@ -867,6 +882,7 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
     $("payPresets").addEventListener("click", function(e){
       var b = e.target.closest("button"); if (!b) return;
       state.pay = Number(b.dataset.v); $("pay").value = comma(state.pay);
+      syncM3FromPay();
       this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); });
       render();
     });
@@ -884,7 +900,7 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
       } else { toast(url); }
     });
     $("resetBtn").addEventListener("click", function(){
-      state = { hire:"2023-01-01", last:"2026-12-31", pay:3000000, lv:5, m3:9000000, bonus:0, lpay:0, wh:40, dh:8, mh:209 };
+      state = { hire:"2023-01-01", last:"2026-12-31", pay:3000000, lv:5, m3:9000000, m3Auto:true, bonus:0, lpay:0, wh:40, dh:8, mh:209 };
       syncInputs(); render(); toast("기본값으로 돌렸어요");
     });
 
