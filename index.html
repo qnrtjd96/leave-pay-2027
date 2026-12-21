@@ -89,6 +89,8 @@ section{margin-top:14px}
 .sec-title .num{display:inline-flex;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand);
   font-size:11.5px;align-items:center;justify-content:center;margin-right:6px;font-weight:900;vertical-align:1px}
 .sec-sub{font-size:11.5px;color:var(--ink3);margin:-6px 0 14px;line-height:1.5}
+.warn-note{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--amber-soft);color:#7c2d12;font-size:11.5px;line-height:1.55;letter-spacing:-.01em}
+.warn-note b{color:#9a3412;font-weight:850}
 
 /* inputs */
 .field{margin-bottom:14px}
@@ -269,7 +271,7 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
 
 <header class="hero">
   <div class="eyebrow">2027 최저임금 10,700원 · AI 10만원 실험실 4호</div>
-  <h1>퇴직금 <em>1,378만 원</em>,<br />연차수당은 <em>57만 원</em></h1>
+  <h1>퇴직금 <em id="heroSev">1,378만 9,343원</em>,<br />연차수당은 <em id="heroLv">57만 4,163원</em></h1>
   <p>평균임금이 통상임금보다 낮으면 <b>통상임금</b>으로 계산합니다. 입사일·월급만 넣으면 3초에.</p>
   <div class="stats">
     <div class="stat teal"><b>10,700원</b> 2027 최저임금</div>
@@ -324,6 +326,9 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
       <button data-v="5" class="on">5</button>
       <button data-v="10">10</button>
       <button data-v="15">15</button>
+    </div>
+    <div class="warn-note" id="oneYearNote" style="display:none" role="note">
+      <b>재직 365일(딱 1년)에 퇴사하는 경우</b> — 2021.12.16. 고용노동부 행정해석(대법원 2021.10.14. 선고 2021다227100)에 따라 1년차 <b>15일 연차</b>는 1년을 마친 다음 날(<b>366일째</b>)까지 재직해야 발생합니다. 365일에 퇴사하면 1년 미만분 <b>최대 11일</b>만 인정되니, 미사용 연차 일수를 회사 기준으로 확인해 주세요.
     </div>
   </div>
 
@@ -491,6 +496,7 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
     </table>
   </div>
   <p class="sec-sub" style="margin-top:10px;margin-bottom:0">근속연수는 재직일수 ÷ 365의 정수 부분으로 봅니다. 회사의 회계연도 기준·입사일 기준에 따라 발생일이 1~2일 차이 날 수 있어요.</p>
+  <p class="sec-sub" style="margin-top:6px;margin-bottom:0">※ 2021.12.16. 고용노동부 행정해석(대법원 2021.10.14. 선고 2021다227100) — 1년(365일)을 딱 채우고 퇴사하면 1년차 15일 연차는 발생하지 않아 1년 미만분 최대 11일만 인정됩니다. 366일째까지 재직해야 15일이 발생합니다.</p>
 </section>
 
 <!-- 6. 제휴 추천 -->
@@ -568,7 +574,7 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
     <li><b>평균임금</b> — 근로기준법 제2조 제1항 제6호: 산정사유가 발생한 날 이전 3개월 동안 지급된 임금총액 ÷ 그 기간의 총일수. 이 금액이 통상임금보다 적으면 통상임금을 평균임금으로 봅니다(제2조 제2항).</li>
     <li><b>3개월 임금총액</b> — 매월 지급 임금 + 연간 상여금 × 3/12 + 연간 연차수당 × 3/12 (근로기준법 시행령 제2조, 고용노동부 해석). 퇴사일은 마지막 근무일의 다음 날, 재직일수 = 퇴사일 − 입사일.</li>
     <li><b>통상임금</b> — 근로기준법 시행령 제6조: 월 통상임금 ÷ 월 통상임금 산정 기준시간 수(주 40시간 = 209시간) × 1일 소정근로시간(8시간).</li>
-    <li><b>연차수당</b> — 미사용 연차일수 × 1일 통상임금. 연차 발생일수는 근로기준법 제60조(1년 15일, 3년 이상 매 2년 +1일, 최대 25일, 1년 미만 최대 11일).</li>
+    <li><b>연차수당</b> — 미사용 연차일수 × 1일 통상임금. 연차 발생일수는 근로기준법 제60조(1년 15일, 3년 이상 매 2년 +1일, 최대 25일, 1년 미만 최대 11일). 단, 1년(365일)을 딱 채우고 퇴사하면 1년차 15일은 발생하지 않고 1년 미만분 최대 11일만 인정됩니다(2021.12.16. 고용노동부 행정해석·대법원 2021.10.14. 선고 2021다227100, 366일째 재직 시 15일 발생).</li>
     <li><b>2027 최저임금</b> — 시급 10,700원, 월 환산 2,236,300원(주 40시간·209시간, 주휴 포함), 고용노동부 고시 제2026-60호(2026.8.5.), 2027.1.1.~12.31. 적용.</li>
   </ul>
   <b style="display:block;margin-top:12px">계산의 한계</b>
@@ -724,9 +730,16 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
     $("seBig").textContent = sb[0]; $("seUnit").textContent = sb[1];
     $("tenureTxt").textContent = comma(r.tenure) + "일";
     $("retireTxt").textContent = fmtDate(r.retire);
-    $("tenureTop").textContent = "재직 " + comma(r.tenure) + "일" + (r.annualDays ? " · " + r.annualDays + "일 발생" : "");
-    $("lvHint").textContent = r.annualDays ? ("근속 " + Math.floor(r.tenure/365) + "년차 · 발생 " + r.annualDays + "일")
-                                            : "1년 미만 · 최대 11일(1개월 개근)";
+    var boundary365 = (r.tenure === 365 && state.wh >= 15);
+    $("tenureTop").textContent = "재직 " + comma(r.tenure) + "일" + (boundary365 ? " · 최대 11일(366일째 15일)" : (r.annualDays ? " · " + r.annualDays + "일 발생" : ""));
+    if (boundary365) $("lvHint").textContent = "재직 365일 · 15일은 366일째 재직 시";
+    else $("lvHint").textContent = r.annualDays ? ("근속 " + Math.floor(r.tenure/365) + "년차 · 발생 " + r.annualDays + "일")
+                                                : "1년 미만 · 최대 11일(1개월 개근)";
+    var oyn = $("oneYearNote"); if (oyn) oyn.style.display = boundary365 ? "block" : "none";
+
+    // 히어로 제목도 입력값에 맞춰 실시간 갱신
+    $("heroSev").textContent = fmtWon(r.severance);
+    $("heroLv").textContent = fmtWon(r.leavePay);
 
     var badge = $("eligBadge");
     if (r.eligible) { badge.className = "badge ok"; badge.textContent = "1년 이상 · 지급 대상"; }
@@ -800,8 +813,14 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
     if (state.bonus > 0 || state.lpay > 0) {
       tips.push({html:"상여금·연차수당은 그 3개월에 받은 금액이 아니라 <b>1년치의 3/12</b>만 3개월 임금에 넣습니다(시행령 제2조)."});
     }
+    if (boundary365) {
+      tips.unshift({hot:true, html:"재직 <b>365일(딱 1년)</b>에 퇴사하면 2021.12.16. 고용노동부 행정해석(대법원 2021.10.14. 선고 2021다227100)에 따라 <b>1년차 15일 연차</b>는 1년을 마친 다음 날(<b>366일째</b>)까지 재직해야 발생합니다. 365일 퇴사 시 1년 미만분 <b>최대 11일</b>만 인정됩니다."});
+    }
     if (state.wh >= 15) {
-      if (r.annualDays) tips.push({html:"근속 " + Math.floor(r.tenure/365) + "년차 발생 연차는 약 <b>" + r.annualDays + "일</b>. 미사용 " + state.lv + "일 × 1일 통상임금 = <b>" + fmtWon(r.leavePay) + "</b>."});
+      if (r.annualDays) {
+        if (boundary365) tips.push({html:"미사용 연차 일수는 회사 기준으로 확인해 주세요. 366일째까지 재직하면 1년차 15일이 발생합니다."});
+        else tips.push({html:"근속 " + Math.floor(r.tenure/365) + "년차 발생 연차는 약 <b>" + r.annualDays + "일</b>. 미사용 " + state.lv + "일 × 1일 통상임금 = <b>" + fmtWon(r.leavePay) + "</b>."});
+      }
       tips.push({html:"연차수당은 평균임금이 아니라 <b>1일 통상임금</b>으로 계산합니다. 사용촉진제도(근로기준법 제61조)를 시행했으면 미사용 연차수당이 없을 수 있어요."});
     }
     var html = "";

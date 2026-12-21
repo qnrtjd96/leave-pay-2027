@@ -42,7 +42,9 @@ def main():
             for k in ("eligible", "applyIsOrd"):
                 if bool(js[k]) != bool(ref[k]):
                     bad.append(f"{k}: js={js[k]} ref={ref[k]}")
-            if js["retire"] != ref["retire"] or js["start3"] != ref["start3"] or js["end3"] != ref["end3"]:
+            def norm(v):
+                return v[:10] if isinstance(v, str) else v
+            if norm(js["retire"]) != ref["retire"] or norm(js["start3"]) != ref["start3"] or norm(js["end3"]) != ref["end3"]:
                 bad.append(f"dates: js={js.get('retire')},{js.get('start3')},{js.get('end3')} ref={ref['retire']},{ref['start3']},{ref['end3']}")
             if js["annualDays"] != ref["annualDays"]:
                 bad.append(f"annualDays: js={js['annualDays']} ref={ref['annualDays']}")
@@ -72,19 +74,52 @@ def main():
           myHourly: document.getElementById('myHourly').textContent,
           lvHint: document.getElementById('lvHint').textContent,
           eligBadge: document.getElementById('eligBadge').textContent,
+          heroSev: document.getElementById('heroSev').textContent,
+          heroLv: document.getElementById('heroLv').textContent,
           title: document.title
         })""")
         print(json.dumps(texts, ensure_ascii=False, indent=1))
         expect = {
-            "seBig": "1,379", "seUnit": "만원", "lvBig": "574,163", "lvUnit": "원",
-            "avgDaily": "97,826원", "ordDaily": "114,833원", "applyNote": "통상임금이 더 큼",
-            "tenureTxt": "1,461일", "retireTxt": "2027-01-01", "myHourly": "14,354원",
+            "seBig": "1,378", "seUnit": "만 9,343원", "lvBig": "57", "lvUnit": "만 4,163원",
+            "avgDaily": "9만 7,826원", "ordDaily": "11만 4,833원", "applyNote": "통상임금이 더 큼",
+            "tenureTxt": "1,461일", "retireTxt": "2027-01-01", "myHourly": "1만 4,354원",
             "lvHint": "근속 4년차 · 발생 16일", "eligBadge": "1년 이상 · 지급 대상",
+            "heroSev": "1,378만 9,343원", "heroLv": "57만 4,163원",
         }
         for k, v in expect.items():
             if texts[k] != v:
                 failures += 1
                 print(f"FAIL render {k}: {texts[k]!r} != {v!r}")
+        # 365일 경계(딱 1년) 안내·히어로 실시간 갱신 확인
+        page.goto(URL + "?hire=2026-01-01&last=2026-12-31&pay=3000000&lv=5&m3=9000000")
+        page.wait_for_load_state("load")
+        b = page.evaluate("""() => ({
+          note: getComputedStyle(document.getElementById('oneYearNote')).display,
+          hint: document.getElementById('lvHint').textContent,
+          heroSev: document.getElementById('heroSev').textContent,
+          heroLv: document.getElementById('heroLv').textContent,
+          seBig: document.getElementById('seBig').textContent,
+          seUnit: document.getElementById('seUnit').textContent
+        })""")
+        print("boundary365:", json.dumps(b, ensure_ascii=False))
+        if b["note"] != "block":
+            failures += 1; print("FAIL boundary365 note hidden")
+        if b["hint"] != "재직 365일 · 15일은 366일째 재직 시":
+            failures += 1; print("FAIL boundary365 hint", b["hint"])
+        if b["heroSev"] != "344만 4,976원" or b["heroLv"] != "57만 4,163원":
+            failures += 1; print("FAIL boundary365 hero", b)
+        if b["seBig"] != "344" or b["seUnit"] != "만 4,976원":
+            failures += 1; print("FAIL boundary365 sev", b)
+        # 기본값으로 돌아오면 경계 안내가 숨고 히어로가 원복되는지
+        page.goto(URL)
+        page.wait_for_load_state("load")
+        back = page.evaluate("""() => ({
+          note: getComputedStyle(document.getElementById('oneYearNote')).display,
+          hint: document.getElementById('lvHint').textContent,
+          heroSev: document.getElementById('heroSev').textContent
+        })""")
+        if back["note"] != "none" or back["hint"] != "근속 4년차 · 발생 16일" or back["heroSev"] != "1,378만 9,343원":
+            failures += 1; print("FAIL default restore", back)
         # 가로 넘침 검사 (375px 폭)
         page.set_viewport_size({"width": 375, "height": 812})
         overflow = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
