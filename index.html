@@ -330,6 +330,7 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
     <div class="warn-note" id="oneYearNote" style="display:none" role="note">
       <b>재직 365일(딱 1년)에 퇴사하는 경우</b> — 2021.12.16. 고용노동부 행정해석(대법원 2021.10.14. 선고 2021다227100)에 따라 1년차 <b>15일 연차</b>는 1년을 마친 다음 날(<b>366일째</b>)까지 재직해야 발생합니다. 365일에 퇴사하면 1년 미만분 <b>최대 11일</b>만 인정되니, 미사용 연차 일수를 회사 기준으로 확인해 주세요.
     </div>
+    <div class="warn-note" id="lvOverNote" style="display:none" role="note"></div>
   </div>
 
   <details class="more" id="moreBox">
@@ -737,6 +738,22 @@ details.faq .a{margin:8px 0 0 28px;font-size:12.5px;color:var(--ink2);line-heigh
     else $("lvHint").textContent = r.annualDays ? ("근속 " + Math.floor(r.tenure/365) + "년차 · 발생 " + r.annualDays + "일")
                                                 : "1년 미만 · 최대 11일(1개월 개근)";
     var oyn = $("oneYearNote"); if (oyn) oyn.style.display = boundary365 ? "block" : "none";
+    var lvCap = boundary365 ? 11 : (r.annualDays ? r.annualDays : 11);
+    var lvOver = state.wh >= 15 && state.lv > lvCap;
+    var lov = $("lvOverNote");
+    if (lov) {
+      if (lvOver) {
+        lov.innerHTML = (boundary365
+          ? "<b>재직 365일 퇴사 시 1년 미만분은 최대 11일</b>보다 " + (state.lv - 11) + "일 많아요"
+          : (r.annualDays
+              ? "<b>발생 연차 " + r.annualDays + "일보다 " + (state.lv - r.annualDays) + "일 많아요</b>"
+              : "<b>1년 미만 최대 11일(1개월 개근 시 1일)보다 " + (state.lv - 11) + "일 많아요</b>"))
+          + " — 이월·전년도 미사용분이 아니라면 일수를 다시 확인해 주세요. 입력한 일수 그대로 계산했습니다.";
+        lov.style.display = "block";
+      } else {
+        lov.style.display = "none";
+      }
+    }
 
     // 히어로 제목도 입력값에 맞춰 실시간 갱신
     $("heroSev").textContent = fmtWon(r.severance);
