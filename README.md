@@ -7,6 +7,7 @@
 - 자매 도구: [1호 연차·황금연휴](https://qnrtjd96.github.io/yeonyu-2027/) · [2호 연말정산 카드](https://qnrtjd96.github.io/card-tax-2026/) · [3호 연봉 실수령액](https://qnrtjd96.github.io/salary-2027/)
 - 검은망고: <https://www.mangomarket.ai.kr/service/leave-pay-2027>
 - 드림보트: <https://dreamboat.kr/u/ai10k_lab/p/2027-%EC%97%B0%EC%B0%A8%EC%88%98%EB%8B%B9%ED%87%B4%EC%A7%81%EA%B8%88-%EA%B3%84%EC%82%B0%EA%B8%B0>
+- 자체 유료 자료(크몽): [2027 연차수당 퇴직금 자동계산 엑셀 + 체크리스트 — 5,000원](https://kmong.com/gig/951089) (결과 카드·하단 CTA에서 연결)
 
 ## 무엇을 계산하나
 
